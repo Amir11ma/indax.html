@@ -1,0 +1,160 @@
+<!DOCTYPE html>
+<html lang="fa">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>تولید رمز عبور قوی</title>
+
+<style>
+*{box-sizing:border-box}
+body{
+    margin:0;
+    font-family: Vazirmatn, sans-serif;
+    background: linear-gradient(135deg,#fdfbfb,#ebedee);
+    min-height:100vh;
+    display:flex;
+    justify-content:center;
+    align-items:center;
+}
+.box{
+    background:#ffffff;
+    width:92%;
+    max-width:380px;
+    padding:20px;
+    border-radius:20px;
+    box-shadow:0 15px 35px rgba(0,0,0,.15);
+    position:relative;
+}
+h2{
+    text-align:center;
+    margin-bottom:15px;
+    color:#333;
+}
+.output{
+    background:linear-gradient(135deg,#00c6ff,#0072ff);
+    color:#fff;
+    padding:14px;
+    border-radius:14px;
+    text-align:center;
+    word-break:break-all;
+    font-size:15px;
+    margin-bottom:14px;
+}
+.option{
+    display:flex;
+    justify-content:space-between;
+    align-items:center;
+    margin:10px 0;
+    font-size:14px;
+    color:#444;
+}
+input[type=range]{width:100%}
+button{
+    width:100%;
+    padding:13px;
+    border:none;
+    border-radius:14px;
+    font-size:15px;
+    font-weight:bold;
+    cursor:pointer;
+}
+.gen{
+    background:linear-gradient(135deg,#43e97b,#38f9d7);
+    margin-top:10px;
+}
+.copy{
+    background:linear-gradient(135deg,#fa709a,#fee140);
+    margin-top:8px;
+}
+footer{
+    text-align:center;
+    margin-top:14px;
+    font-size:12px;
+    color:#777;
+}
+
+/* دکمه عضویت */
+.join{
+    position:fixed;
+    bottom:20px;
+    right:20px;
+    background:#ff9800;
+    color:#fff;
+    padding:12px 16px;
+    border-radius:30px;
+    font-size:14px;
+    font-weight:bold;
+    text-decoration:none;
+    box-shadow:0 8px 20px rgba(0,0,0,.25);
+}
+</style>
+</head>
+
+<body>
+
+<div class="box">
+    <h2>🔐 تولید رمز عبور قوی</h2>
+
+    <div id="result" class="output">برای ساخت رمز دکمه را بزن</div>
+
+    <div class="option">
+        <span>طول رمز:</span>
+        <span id="lenVal">12</span>
+    </div>
+    <input type="range" min="6" max="32" value="12" id="length">
+
+    <div class="option"><label>حروف بزرگ</label><input type="checkbox" id="upper" checked></div>
+    <div class="option"><label>حروف کوچک</label><input type="checkbox" id="lower" checked></div>
+    <div class="option"><label>اعداد</label><input type="checkbox" id="number" checked></div>
+    <div class="option"><label>نمادها</label><input type="checkbox" id="symbol"></div>
+
+    <button class="gen" onclick="generate()">⚡ ساخت رمز</button>
+    <button class="copy" onclick="copyPass()">📋 کپی رمز</button>
+
+    <footer>ساخته شده توسط BGM STUDIO</footer>
+</div>
+
+<a class="join" href="https://eitaa.com/BGM_STUDIO">عضویت در کانال</a>
+
+<script>
+const lengthEl = document.getElementById("length");
+const lenVal = document.getElementById("lenVal");
+const result = document.getElementById("result");
+
+lengthEl.oninput = () => lenVal.innerText = lengthEl.value;
+
+function generate(){
+    let chars="";
+    if(upper.checked) chars+="ABCDEFGHIJKLMNOPQRSTUVWXYZ";
+    if(lower.checked) chars+="abcdefghijklmnopqrstuvwxyz";
+    if(number.checked) chars+="0123456789";
+    if(symbol.checked) chars+="!@#$%^&*()_+-=[]{}<>?";
+
+    if(!chars){
+        result.innerText="حداقل یک گزینه را فعال کن";
+        return;
+    }
+
+    let pass="";
+    for(let i=0;i<lengthEl.value;i++){
+        pass+=chars[Math.floor(Math.random()*chars.length)];
+    }
+    result.innerText=pass;
+}
+
+function copyPass(){
+    const text = result.innerText;
+
+    const temp = document.createElement("textarea");
+    temp.value = text;
+    document.body.appendChild(temp);
+    temp.select();
+    document.execCommand("copy");
+    document.body.removeChild(temp);
+
+    alert("رمز با موفقیت کپی شد ✅");
+}
+</script>
+
+</body>
+  </html>
